@@ -51,7 +51,9 @@
     "emotionalAge": "情感年龄",
     "brainType": "大脑类型",
     "eqTest": "情商测试",
-    "iqTest": "智商测试"
+    "iqTest": "智商测试",
+    "stressResponse": "压力反应测试",
+    "hspTest": "HSP 敏感度测试"
   },
   "challenge": {
     "memory_name": "记忆力",

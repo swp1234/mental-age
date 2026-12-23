@@ -51,7 +51,9 @@
     "emotionalAge": "感情年齢",
     "brainType": "脳タイプ",
     "eqTest": "EQテスト",
-    "iqTest": "IQテスト"
+    "iqTest": "IQテスト",
+    "stressResponse": "ストレス反応テスト",
+    "hspTest": "HSP 感受性テスト"
   },
   "challenge": {
     "memory_name": "記憶力",

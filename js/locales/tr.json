@@ -51,7 +51,9 @@
     "emotionalAge": "Duygusal Yaş",
     "brainType": "Beyin Tipi",
     "eqTest": "EQ Testi",
-    "iqTest": "IQ Testi"
+    "iqTest": "IQ Testi",
+    "stressResponse": "Stres Tepkisi Testi",
+    "hspTest": "HSP Hassasiyet Testi"
   },
   "challenge": {
     "memory_name": "Hafiza",

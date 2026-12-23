@@ -51,7 +51,9 @@
     "emotionalAge": "भावनात्मक उम्र",
     "brainType": "मस्तिष्क प्रकार",
     "eqTest": "EQ परीक्षण",
-    "iqTest": "IQ परीक्षण"
+    "iqTest": "IQ परीक्षण",
+    "stressResponse": "तनाव प्रतिक्रिया टेस्ट",
+    "hspTest": "HSP संवेदनशीलता परीक्षण"
   },
   "challenge": {
     "memory_name": "याददाश्त",

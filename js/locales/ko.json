@@ -51,7 +51,9 @@
     "emotionalAge": "감정 연령",
     "brainType": "뇌 유형",
     "eqTest": "EQ 테스트",
-    "iqTest": "IQ 테스트"
+    "iqTest": "IQ 테스트",
+    "stressResponse": "스트레스 반응 테스트",
+    "hspTest": "HSP 민감성 테스트"
   },
   "challenge": {
     "memory_name": "기억력",

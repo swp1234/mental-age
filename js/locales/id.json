@@ -51,7 +51,9 @@
     "emotionalAge": "Usia Emosional",
     "brainType": "Tipe Otak",
     "eqTest": "Tes EQ",
-    "iqTest": "Tes IQ"
+    "iqTest": "Tes IQ",
+    "stressResponse": "Tes Respons Stres",
+    "hspTest": "Tes Sensitivitas HSP"
   },
   "challenge": {
     "memory_name": "Memori",

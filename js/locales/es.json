@@ -51,7 +51,9 @@
     "emotionalAge": "Edad Emocional",
     "brainType": "Tipo de Cerebro",
     "eqTest": "Test de EQ",
-    "iqTest": "Test de CI"
+    "iqTest": "Test de CI",
+    "stressResponse": "Test de Respuesta al Estrés",
+    "hspTest": "Test de Sensibilidad HSP"
   },
   "challenge": {
     "memory_name": "Memoria",

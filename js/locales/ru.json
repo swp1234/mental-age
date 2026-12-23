@@ -51,7 +51,9 @@
     "emotionalAge": "Эмоциональный возраст",
     "brainType": "Тип мозга",
     "eqTest": "Тест EQ",
-    "iqTest": "IQ Тест"
+    "iqTest": "IQ Тест",
+    "stressResponse": "Тест стрессовой реакции",
+    "hspTest": "Тест HSP"
   },
   "challenge": {
     "memory_name": "Память",
