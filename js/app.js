@@ -1172,7 +1172,7 @@ class BrainChallengeApp {
                 if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
-            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.strokeStyle = 'rgba(70,95,115,0.3)';
             ctx.lineWidth = 1;
             ctx.stroke();
         }
@@ -1183,7 +1183,7 @@ class BrainChallengeApp {
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
-            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.strokeStyle = 'rgba(70,95,115,0.3)';
             ctx.lineWidth = 1;
             ctx.stroke();
         }
@@ -1218,7 +1218,7 @@ class BrainChallengeApp {
         }
 
         // Draw labels
-        ctx.fillStyle = '#b0b0b0';
+        ctx.fillStyle = '#5F7484';
         ctx.font = '12px -apple-system, sans-serif';
         ctx.textAlign = 'center';
         for (let i = 0; i < n; i++) {
@@ -1451,7 +1451,7 @@ class BrainChallengeApp {
         const themeToggle = document.getElementById('theme-toggle');
         const html = document.documentElement;
 
-        const savedTheme = localStorage.getItem('app-theme') || 'dark';
+        const savedTheme = localStorage.getItem('app-theme') || 'light';
         html.setAttribute('data-theme', savedTheme);
         this.updateThemeButton(savedTheme);
 

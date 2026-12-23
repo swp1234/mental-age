@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mental-age-v6';
+const CACHE_NAME = 'mental-age-v7-brain-theme';
 const ASSETS = [
   '/mental-age/',
   '/mental-age/index.html',
@@ -37,7 +37,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     caches.match(event.request).then(cached => {
       const fetched = fetch(event.request).then(response => {
