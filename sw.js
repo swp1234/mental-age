@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mental-age-v8-brain-theme';
+const CACHE_NAME = 'mental-age-v9-brain-theme';
 const ASSETS = [
   '/mental-age/',
   '/mental-age/index.html',
