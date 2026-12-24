@@ -1090,8 +1090,7 @@ class BrainChallengeApp {
         if (typeof gtag !== 'undefined') {
             gtag('event', 'test_complete', {
                 app_name: 'mental-age',
-                event_category: 'engagement',
-                challenge_score: this.challengeScore
+                event_category: 'engagement'
             });
         }
 
@@ -1128,7 +1127,7 @@ class BrainChallengeApp {
         if (!this.resultViewTracked) {
             this.resultViewTracked = true;
             const params = {
-                surface: 'result_screen', challenge_score: this.challengeScore,
+                surface: 'result_screen',
                 lang: document.documentElement.lang || 'en'
             };
             this.trackEvent('result_view', params);
@@ -1308,7 +1307,7 @@ class BrainChallengeApp {
         window.open(url, '_blank', 'width=550,height=420');
 
         if (typeof gtag !== 'undefined') {
-            gtag('event', 'share', { method: 'twitter', challenge_score: this.challengeScore });
+            gtag('event', 'share', { method: 'twitter' });
         }
     }
 
@@ -1317,7 +1316,7 @@ class BrainChallengeApp {
         window.open(url, '_blank', 'width=550,height=420');
 
         if (typeof gtag !== 'undefined') {
-            gtag('event', 'share', { method: 'facebook', challenge_score: this.challengeScore });
+            gtag('event', 'share', { method: 'facebook' });
         }
     }
 
@@ -1330,7 +1329,7 @@ class BrainChallengeApp {
         navigator.clipboard.writeText(text).then(() => {
             alert(i18n.t('message.copy_success') || 'Copied!');
             if (typeof gtag !== 'undefined') {
-                gtag('event', 'share', { method: 'copy', challenge_score: this.challengeScore });
+                gtag('event', 'share', { method: 'copy' });
             }
         }).catch(() => {
             alert(i18n.t('message.copy_error') || 'Copy failed.');
@@ -1422,8 +1421,7 @@ class BrainChallengeApp {
 
         if (typeof gtag !== 'undefined') {
             gtag('event', 'download_image', {
-                event_category: 'engagement',
-                challenge_score: this.challengeScore
+                event_category: 'engagement'
             });
         }
     }
