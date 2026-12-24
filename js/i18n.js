@@ -48,7 +48,7 @@
                         return this.translations[lang];
                     }
 
-                    const response = await fetch(`js/locales/${lang}.json?v=20261225k`);
+                    const response = await fetch(`js/locales/${lang}.json?v=20261225l`);
                     if (!response.ok) {
                         throw new Error(`Failed to load language: ${lang}`);
                     }

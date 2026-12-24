@@ -17,18 +17,16 @@ class BrainChallengeApp {
         this.autoStartConsumed = false;
         this.resultViewTracked = false;
         this.resultInlineAdLoaded = false;
-        this.hideLoader();
         this.init();
     }
 
     hideLoader() {
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('app-loader');
-            if (loader) {
-                loader.classList.add('hidden');
-                setTimeout(() => loader.remove(), 300);
-            }
-        });
+        // Not on window load: that waits for ad, font and analytics files, which may never answer in some countries.
+        const loader = document.getElementById('app-loader');
+        if (loader) {
+            loader.classList.add('hidden');
+            setTimeout(() => loader.remove(), 300);
+        }
     }
 
     async init() {
@@ -40,6 +38,7 @@ class BrainChallengeApp {
             console.warn('i18n init failed:', e.message);
         }
         this.setupEventListeners();
+        this.hideLoader();
         this.setupServiceWorker();
         this.configureGuideLink();
         this.configureRelatedLinks();
