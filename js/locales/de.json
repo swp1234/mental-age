@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Mental-Age-Rätsel – 7 Mini-Spiele",
+    "title": "Test im Stil „Mentales Alter“ - 7 Denk-Minispiele mit Einzelwertung",
     "loading": "Wird geladen...",
     "skipLink": "Zum Hauptinhalt springen"
   },
   "meta": {
     "description": "Probiere 7 Mini-Spiele zu Gedächtnis, Reaktion, Mustern, Fokus, Wörtern, Emotionen und Zahlen. Erhalte einen transparenten Durchschnittswert; nur zur Unterhaltung.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Mental-Age-Rätsel – 7 Mini-Spiele | DopaBrain",
+    "og_title": "Test im Stil „Mentales Alter“ - 7 Denk-Minispiele mit Einzelwertung | DopaBrain",
     "og_description": "Probiere 7 Mini-Spiele zu Gedächtnis, Reaktion, Mustern, Fokus, Wörtern, Emotionen und Zahlen. Erhalte einen transparenten Durchschnittswert; nur zur Unterhaltung.",
-    "twitter_title": "Mental-Age-Rätsel – 7 Mini-Spiele",
+    "twitter_title": "Test im Stil „Mentales Alter“ - 7 Denk-Minispiele mit Einzelwertung",
     "twitter_description": "Probiere 7 Mini-Spiele zu Gedächtnis, Reaktion, Mustern, Fokus, Wörtern, Emotionen und Zahlen. Erhalte einen transparenten Durchschnittswert; nur zur Unterhaltung."
   },
   "intro": {
-    "title": "Mental-Age-Rätsel",
+    "title": "Test im Stil „Mentales Alter“",
     "subtitle": "7 kurze Mini-Spiele",
     "description": "Spiel sieben Mini-Spiele hintereinander und sieh, welches am besten lief und wo du hängen geblieben bist.",
     "description_2": "Gedächtnis, Geschwindigkeit, Fokus, Mustererkennung und mehr!",
@@ -130,7 +130,7 @@
     "twitterText": "Mein Durchschnitt in sieben Gehirn-Mini-Spielen: {score}/100. Probiere dieselbe Challenge!",
     "copyText": "Mein Durchschnitt in sieben Gehirn-Mini-Spielen: {score}/100. {url}",
     "canvasSubtitle": "Mein Sieben-Challenge-Wert",
-    "canvasTitle": "Mental-Age-Rätsel"
+    "canvasTitle": "Test im Stil „Mentales Alter“"
   },
   "game": {
     "back": "DopaBrain Startseite"

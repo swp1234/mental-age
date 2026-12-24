@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "心理年龄风格脑力挑战",
+    "title": "心理年龄风格测试 - 7个脑力小游戏，逐项得分",
     "loading": "加载中...",
     "skipLink": "跳至主要内容"
   },
   "meta": {
     "description": "体验记忆、反应、图形、专注、词语、情绪和数字等7个小游戏，获得透明的平均分；仅供娱乐。",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "心理年龄风格脑力挑战 | DopaBrain",
+    "og_title": "心理年龄风格测试 - 7个脑力小游戏，逐项得分 | DopaBrain",
     "og_description": "体验记忆、反应、图形、专注、词语、情绪和数字等7个小游戏，获得透明的平均分；仅供娱乐。",
-    "twitter_title": "心理年龄风格脑力挑战",
+    "twitter_title": "心理年龄风格测试 - 7个脑力小游戏，逐项得分",
     "twitter_description": "体验记忆、反应、图形、专注、词语、情绪和数字等7个小游戏，获得透明的平均分；仅供娱乐。"
   },
   "intro": {
-    "title": "心理年龄风格挑战",
+    "title": "心理年龄风格测试",
     "subtitle": "7个简短的小游戏",
     "description": "连续玩7个小游戏，看看哪个最顺手，又在哪里卡住了。",
     "description_2": "记忆力、反应速度、专注力、模式识别等多项测试！",
@@ -130,7 +130,7 @@
     "twitterText": "我在7个脑力小游戏中的平均分是{score}/100。来试试同样的挑战吧！",
     "copyText": "我在7个脑力小游戏中的平均分是{score}/100。{url}",
     "canvasSubtitle": "我的7项挑战分数",
-    "canvasTitle": "心理年龄风格挑战"
+    "canvasTitle": "心理年龄风格测试"
   },
   "game": {
     "back": "DopaBrain 首页"

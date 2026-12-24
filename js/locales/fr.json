@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Défi façon âge mental - 7 mini-jeux",
+    "title": "Test façon âge mental - 7 mini-jeux cérébraux notés un par un",
     "loading": "Chargement...",
     "skipLink": "Aller au contenu principal"
   },
   "meta": {
     "description": "Essayez 7 mini-jeux de mémoire, réaction, motifs, concentration, mots, émotions et nombres. Obtenez une moyenne transparente ; divertissement uniquement.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Défi façon âge mental - 7 mini-jeux | DopaBrain",
+    "og_title": "Test façon âge mental - 7 mini-jeux cérébraux notés un par un | DopaBrain",
     "og_description": "Essayez 7 mini-jeux de mémoire, réaction, motifs, concentration, mots, émotions et nombres. Obtenez une moyenne transparente ; divertissement uniquement.",
-    "twitter_title": "Défi façon âge mental - 7 mini-jeux",
+    "twitter_title": "Test façon âge mental - 7 mini-jeux cérébraux notés un par un",
     "twitter_description": "Essayez 7 mini-jeux de mémoire, réaction, motifs, concentration, mots, émotions et nombres. Obtenez une moyenne transparente ; divertissement uniquement."
   },
   "intro": {
-    "title": "Défi façon âge mental",
+    "title": "Test façon âge mental",
     "subtitle": "7 mini-jeux courts",
     "description": "Enchaînez sept mini-jeux, puis voyez lequel a le mieux marché et où vous avez bloqué.",
     "description_2": "Mémoire, vitesse, concentration, reconnaissance de motifs et plus !",
@@ -130,7 +130,7 @@
     "twitterText": "Ma moyenne sur sept mini-jeux cérébraux est de {score}/100. Essayez le même défi !",
     "copyText": "Ma moyenne sur sept mini-jeux cérébraux est de {score}/100. {url}",
     "canvasSubtitle": "Mon score sur sept défis",
-    "canvasTitle": "Défi façon âge mental"
+    "canvasTitle": "Test façon âge mental"
   },
   "game": {
     "back": "DopaBrain Accueil"

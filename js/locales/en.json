@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Mental Age-Style Brain Challenge",
+    "title": "Mental Age Style Test - 7 Brain Mini-Games With a Score for Each",
     "loading": "Loading...",
     "skipLink": "Skip to main content"
   },
   "meta": {
     "description": "Try 7 mini-games for memory, reaction, patterns, focus, words, emotions, and numbers. Get a transparent average score; entertainment only.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Mental Age-Style Brain Challenge | DopaBrain",
+    "og_title": "Mental Age Style Test - 7 Brain Mini-Games With a Score for Each | DopaBrain",
     "og_description": "Try 7 mini-games for memory, reaction, patterns, focus, words, emotions, and numbers. Get a transparent average score; entertainment only.",
-    "twitter_title": "Mental Age-Style Brain Challenge",
+    "twitter_title": "Mental Age Style Test - 7 Brain Mini-Games With a Score for Each",
     "twitter_description": "Try 7 mini-games for memory, reaction, patterns, focus, words, emotions, and numbers. Get a transparent average score; entertainment only."
   },
   "intro": {
-    "title": "Mental Age-Style Challenge",
+    "title": "Mental Age Style Test",
     "subtitle": "Seven short mini-games",
     "description": "Play seven mini-games in a row, then see which one went best and where you got stuck.",
     "description_2": "Memory, speed, focus, pattern recognition and more!",
@@ -130,7 +130,7 @@
     "twitterText": "I averaged {score}/100 across seven brain mini-games. Try the same challenge!",
     "copyText": "I averaged {score}/100 across seven brain mini-games. {url}",
     "canvasSubtitle": "My Seven-Challenge Score",
-    "canvasTitle": "Mental Age-Style Challenge"
+    "canvasTitle": "Mental Age Style Test"
   },
   "game": {
     "back": "DopaBrain Home"

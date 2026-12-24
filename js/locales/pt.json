@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Desafio estilo idade mental - 7 minijogos",
+    "title": "Teste estilo idade mental - 7 minijogos mentais com pontuação",
     "loading": "Carregando...",
     "skipLink": "Pular para o conteúdo principal"
   },
   "meta": {
     "description": "Experimente 7 minijogos de memória, reação, padrões, foco, palavras, emoções e números. Receba uma média transparente; apenas entretenimento.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Desafio estilo idade mental - 7 minijogos | DopaBrain",
+    "og_title": "Teste estilo idade mental - 7 minijogos mentais com pontuação | DopaBrain",
     "og_description": "Experimente 7 minijogos de memória, reação, padrões, foco, palavras, emoções e números. Receba uma média transparente; apenas entretenimento.",
-    "twitter_title": "Desafio estilo idade mental - 7 minijogos",
+    "twitter_title": "Teste estilo idade mental - 7 minijogos mentais com pontuação",
     "twitter_description": "Experimente 7 minijogos de memória, reação, padrões, foco, palavras, emoções e números. Receba uma média transparente; apenas entretenimento."
   },
   "intro": {
-    "title": "Desafio estilo idade mental",
+    "title": "Teste estilo idade mental",
     "subtitle": "7 minijogos curtos",
     "description": "Jogue sete minijogos em sequência e veja qual foi melhor e onde você travou.",
     "description_2": "Memória, velocidade, foco, reconhecimento de padrões e mais!",
@@ -130,7 +130,7 @@
     "twitterText": "Minha média em sete minijogos cerebrais foi {score}/100. Experimente o mesmo desafio!",
     "copyText": "Minha média em sete minijogos cerebrais foi {score}/100. {url}",
     "canvasSubtitle": "Minha pontuação em sete desafios",
-    "canvasTitle": "Desafio estilo idade mental"
+    "canvasTitle": "Teste estilo idade mental"
   },
   "game": {
     "back": "DopaBrain Início"

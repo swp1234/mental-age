@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Zihinsel yaş tarzı beyin mücadelesi",
+    "title": "Zihin Yaşı Tarzı Test - Her biri puanlı 7 zihin oyunu",
     "loading": "Yükleniyor...",
     "skipLink": "Ana içeriğe atla"
   },
   "meta": {
     "description": "Hafıza, tepki, örüntü, odak, kelime, duygu ve sayı alanlarında 7 mini oyun deneyin. Şeffaf ortalama puan alın; yalnızca eğlence amaçlıdır.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Zihinsel yaş tarzı beyin mücadelesi | DopaBrain",
+    "og_title": "Zihin Yaşı Tarzı Test - Her biri puanlı 7 zihin oyunu | DopaBrain",
     "og_description": "Hafıza, tepki, örüntü, odak, kelime, duygu ve sayı alanlarında 7 mini oyun deneyin. Şeffaf ortalama puan alın; yalnızca eğlence amaçlıdır.",
-    "twitter_title": "Zihinsel yaş tarzı beyin mücadelesi",
+    "twitter_title": "Zihin Yaşı Tarzı Test - Her biri puanlı 7 zihin oyunu",
     "twitter_description": "Hafıza, tepki, örüntü, odak, kelime, duygu ve sayı alanlarında 7 mini oyun deneyin. Şeffaf ortalama puan alın; yalnızca eğlence amaçlıdır."
   },
   "intro": {
-    "title": "Zihinsel yaş tarzı mücadele",
+    "title": "Zihin Yaşı Tarzı Test",
     "subtitle": "7 kısa mini oyun",
     "description": "Yedi mini oyunu arka arkaya oynayın, hangisinin iyi gittiğini ve nerede takıldığınızı görün.",
     "description_2": "Hafıza, hız, odaklanma, örüntü tanıma ve daha fazlası!",
@@ -130,7 +130,7 @@
     "twitterText": "Yedi beyin mini oyunundaki ortalamam {score}/100. Aynı mücadeleyi dene!",
     "copyText": "Yedi beyin mini oyunundaki ortalamam {score}/100. {url}",
     "canvasSubtitle": "Yedi mücadele puanım",
-    "canvasTitle": "Zihinsel yaş tarzı mücadele"
+    "canvasTitle": "Zihin Yaşı Tarzı Test"
   },
   "game": {
     "back": "DopaBrain Ana Sayfa"

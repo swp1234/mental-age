@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "정신 연령 스타일 두뇌 챌린지",
+    "title": "정신 연령 스타일 테스트 - 두뇌 미니게임 7개와 게임별 점수",
     "loading": "로딩 중...",
     "skipLink": "본문으로 건너뛰기"
   },
   "meta": {
     "description": "기억, 반응, 패턴, 집중, 단어, 감정, 숫자 미니게임 7개에 도전하세요. 투명한 평균 점수를 제공하며 재미를 위한 게임입니다.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "정신 연령 스타일 두뇌 챌린지 | DopaBrain",
+    "og_title": "정신 연령 스타일 테스트 - 두뇌 미니게임 7개와 게임별 점수 | DopaBrain",
     "og_description": "기억, 반응, 패턴, 집중, 단어, 감정, 숫자 미니게임 7개에 도전하세요. 투명한 평균 점수를 제공하며 재미를 위한 게임입니다.",
-    "twitter_title": "정신 연령 스타일 두뇌 챌린지",
+    "twitter_title": "정신 연령 스타일 테스트 - 두뇌 미니게임 7개와 게임별 점수",
     "twitter_description": "기억, 반응, 패턴, 집중, 단어, 감정, 숫자 미니게임 7개에 도전하세요. 투명한 평균 점수를 제공하며 재미를 위한 게임입니다."
   },
   "intro": {
-    "title": "정신 연령 스타일 챌린지",
+    "title": "정신 연령 스타일 테스트",
     "subtitle": "짧은 미니게임 7개",
     "description": "미니게임 7개를 이어서 하고, 어느 게임이 잘되고 어디서 막혔는지 확인하세요.",
     "description_2": "기억력, 반응속도, 집중력, 패턴인식 등 다양한 테스트!",
@@ -130,7 +130,7 @@
     "twitterText": "7개 두뇌 미니게임 평균이 {score}/100점이었어요. 같은 챌린지에 도전해 보세요!",
     "copyText": "7개 두뇌 미니게임 평균이 {score}/100점이었어요. {url}",
     "canvasSubtitle": "나의 7개 챌린지 점수",
-    "canvasTitle": "정신 연령 스타일 챌린지"
+    "canvasTitle": "정신 연령 스타일 테스트"
   },
   "game": {
     "back": "DopaBrain 홈"

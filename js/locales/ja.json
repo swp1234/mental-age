@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "精神年齢スタイル脳チャレンジ",
+    "title": "精神年齢風テスト - 脳のミニゲーム7つとゲーム別スコア",
     "loading": "読み込み中...",
     "skipLink": "メインコンテンツへスキップ"
   },
   "meta": {
     "description": "記憶、反応、パターン、集中、言葉、感情、数字の7つのミニゲームに挑戦。透明な平均スコアを表示します。娯楽用です。",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "精神年齢スタイル脳チャレンジ | DopaBrain",
+    "og_title": "精神年齢風テスト - 脳のミニゲーム7つとゲーム別スコア | DopaBrain",
     "og_description": "記憶、反応、パターン、集中、言葉、感情、数字の7つのミニゲームに挑戦。透明な平均スコアを表示します。娯楽用です。",
-    "twitter_title": "精神年齢スタイル脳チャレンジ",
+    "twitter_title": "精神年齢風テスト - 脳のミニゲーム7つとゲーム別スコア",
     "twitter_description": "記憶、反応、パターン、集中、言葉、感情、数字の7つのミニゲームに挑戦。透明な平均スコアを表示します。娯楽用です。"
   },
   "intro": {
-    "title": "精神年齢スタイル・チャレンジ",
+    "title": "精神年齢風テスト",
     "subtitle": "短いミニゲーム7つ",
     "description": "ミニゲームを7つ続けて遊び、どれがうまくいき、どこでつまずいたかを見てみましょう。",
     "description_2": "記憶力、反応速度、集中力、パターン認識など多彩なテスト！",
@@ -130,7 +130,7 @@
     "twitterText": "7つの脳ミニゲームの平均は{score}/100でした。同じチャレンジを試してみてください！",
     "copyText": "7つの脳ミニゲームの平均は{score}/100でした。{url}",
     "canvasSubtitle": "7チャレンジのスコア",
-    "canvasTitle": "精神年齢スタイル・チャレンジ"
+    "canvasTitle": "精神年齢風テスト"
   },
   "game": {
     "back": "DopaBrain ホーム"

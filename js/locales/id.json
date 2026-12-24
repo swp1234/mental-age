@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Tantangan bergaya usia mental - 7 gim mini",
+    "title": "Tes Ala Usia Mental - 7 Mini-Game Otak dengan Skor Masing-masing",
     "loading": "Memuat...",
     "skipLink": "Langsung ke konten utama"
   },
   "meta": {
     "description": "Coba 7 gim mini untuk memori, reaksi, pola, fokus, kata, emosi, dan angka. Dapatkan skor rata-rata transparan; hanya hiburan.",
     "keywords": "mental age style game, brain mini games, memory game, reaction game, pattern game",
-    "og_title": "Tantangan bergaya usia mental - 7 gim mini | DopaBrain",
+    "og_title": "Tes Ala Usia Mental - 7 Mini-Game Otak dengan Skor Masing-masing | DopaBrain",
     "og_description": "Coba 7 gim mini untuk memori, reaksi, pola, fokus, kata, emosi, dan angka. Dapatkan skor rata-rata transparan; hanya hiburan.",
-    "twitter_title": "Tantangan bergaya usia mental - 7 gim mini",
+    "twitter_title": "Tes Ala Usia Mental - 7 Mini-Game Otak dengan Skor Masing-masing",
     "twitter_description": "Coba 7 gim mini untuk memori, reaksi, pola, fokus, kata, emosi, dan angka. Dapatkan skor rata-rata transparan; hanya hiburan."
   },
   "intro": {
-    "title": "Tantangan bergaya usia mental",
+    "title": "Tes Ala Usia Mental",
     "subtitle": "7 gim mini singkat",
     "description": "Mainkan tujuh gim mini berturut-turut, lalu lihat mana yang paling lancar dan di mana kamu tersendat.",
     "description_2": "Memori, kecepatan, fokus, pengenalan pola dan lainnya!",
@@ -130,7 +130,7 @@
     "twitterText": "Rata-rata saya di tujuh gim mini otak adalah {score}/100. Coba tantangan yang sama!",
     "copyText": "Rata-rata saya di tujuh gim mini otak adalah {score}/100. {url}",
     "canvasSubtitle": "Skor tujuh tantangan saya",
-    "canvasTitle": "Tantangan bergaya usia mental"
+    "canvasTitle": "Tes Ala Usia Mental"
   },
   "game": {
     "back": "DopaBrain Beranda"
