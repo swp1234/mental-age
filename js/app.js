@@ -550,6 +550,8 @@ class BrainChallengeApp {
                 btn.className = 'pattern-option';
                 btn.textContent = opt;
                 btn.addEventListener('click', () => {
+                    if (options.dataset.done) return; // a second Enter must not count twice
+                    options.dataset.done = '1';
                     const elapsed = performance.now() - roundStart;
                     const isCorrect = opt === p.answer;
                     played.push({ ok: isCorrect, ms: elapsed });
@@ -799,6 +801,8 @@ class BrainChallengeApp {
                 btn.className = 'stroop-option';
                 btn.textContent = i18n.t(opt.key);
                 btn.addEventListener('click', () => {
+                    if (options.dataset.done) return; // a second Enter must not count twice
+                    options.dataset.done = '1';
                     const elapsed = performance.now() - roundStart;
                     // trap: tapped the color the word names instead of the color shown
                     played.push({ ok: opt.isAnswer, ms: elapsed, trap: opt.key === s.wordKey });
@@ -933,6 +937,8 @@ class BrainChallengeApp {
                 btn.className = 'emotion-option';
                 btn.textContent = i18n.t(opt.key);
                 btn.addEventListener('click', () => {
+                    if (options.dataset.done) return; // a second Enter must not count twice
+                    options.dataset.done = '1';
                     played.push({ ok: opt.correct });
                     options.querySelectorAll('button').forEach(b => b.style.pointerEvents = 'none');
 
