@@ -14,9 +14,9 @@
   },
   "intro": {
     "title": "Reto de estilo edad mental",
-    "subtitle": "7 Mini-Desafios Cognitivos",
+    "subtitle": "7 Mini-Desafíos Cognitivos",
     "description": "Completa 7 minijuegos y compara tus puntuaciones por categoría.",
-    "description_2": "Memoria, velocidad, concentracion, reconocimiento de patrones y mas!",
+    "description_2": "¡Memoria, velocidad, concentración, reconocimiento de patrones y más!",
     "time_estimate": "Tiempo: aproximadamente 3 minutos",
     "resultPreview": "Siete minijuegos, un promedio transparente.",
     "privacyNote": "Sin registro · los resultados quedan en este dispositivo"
@@ -35,7 +35,7 @@
     "subtitle": "Espera un momento, por favor"
   },
   "result": {
-    "score_breakdown": "Desglose de Puntuacion",
+    "score_breakdown": "Desglose de Puntuación",
     "share": "Comparte tu Resultado",
     "related_tests": "Tests Relacionados",
     "moreTests": "Explorar más",
@@ -57,31 +57,31 @@
   },
   "challenge": {
     "memory_name": "Memoria",
-    "memory_title": "Cuadricula de Memoria",
-    "memory_instruction": "Memoriza las celdas resaltadas. Despues de que desaparezcan, toca las mismas 5 celdas.",
+    "memory_title": "Cuadrícula de Memoria",
+    "memory_instruction": "Memoriza las celdas resaltadas. Después de que desaparezcan, toca las mismas 5 celdas.",
     "reaction_name": "Velocidad",
-    "reaction_title": "Velocidad de Reaccion",
-    "reaction_instruction": "Espera a que la pantalla se ponga verde, luego toca lo mas rapido que puedas!",
+    "reaction_title": "Velocidad de Reacción",
+    "reaction_instruction": "¡Espera a que la pantalla se ponga verde, luego toca lo más rápido que puedas!",
     "reaction_wait": "Espera...",
-    "reaction_tap": "TOCA AHORA!",
-    "reaction_early": "Demasiado pronto! Espera el verde.",
-    "pattern_name": "Patron",
+    "reaction_tap": "¡TOCA AHORA!",
+    "reaction_early": "¡Demasiado pronto! Espera el verde.",
+    "pattern_name": "Patrón",
     "pattern_title": "Reconocimiento de Patrones",
-    "pattern_instruction": "Encuentra la pieza faltante que completa el patron.",
+    "pattern_instruction": "Encuentra la pieza faltante que completa el patrón.",
     "word_name": "Palabras",
-    "word_title": "Asociacion de Palabras",
-    "word_instruction": "Elige la palabra mas relacionada con la mostrada. Tienes 5 segundos!",
+    "word_title": "Asociación de Palabras",
+    "word_instruction": "Elige la palabra más relacionada con la mostrada. ¡Tienes 5 segundos!",
     "stroop_name": "Enfoque",
     "stroop_title": "Test de Enfoque",
-    "stroop_instruction": "Una palabra de color aparecera en un color diferente. Toca el COLOR que ves, no la palabra!",
-    "stroop_hint": "Toca el COLOR, no la palabra!",
-    "emotion_name": "Emocion",
+    "stroop_instruction": "Una palabra de color aparecerá en un color diferente. ¡Toca el COLOR que ves, no la palabra!",
+    "stroop_hint": "¡Toca el COLOR, no la palabra!",
+    "emotion_name": "Emoción",
     "emotion_title": "Lectura Emocional",
-    "emotion_instruction": "Lee la situacion e identifica la emocion que se expresa.",
-    "number_name": "Numeros",
-    "number_title": "Memoria de Numeros",
-    "number_instruction": "Recuerda la secuencia de numeros mostrada, luego escribela de memoria.",
-    "number_input_label": "Ingresa el numero"
+    "emotion_instruction": "Lee la situación e identifica la emoción que se expresa.",
+    "number_name": "Números",
+    "number_title": "Memoria de Números",
+    "number_instruction": "Recuerda la secuencia de números mostrada, luego escríbela de memoria.",
+    "number_input_label": "Ingresa el número"
   },
   "word": {
     "sun": "Sol",
@@ -89,7 +89,7 @@
     "table": "Mesa",
     "book": "Libro",
     "car": "Coche",
-    "ocean": "Oceano",
+    "ocean": "Océano",
     "chair": "Silla",
     "wave": "Ola",
     "pen": "Boligrafo",
@@ -107,9 +107,9 @@
     "yellow": "Amarillo"
   },
   "emotion": {
-    "scenario_1": "Un amigo te saluda con una gran sonrisa despues de mucho tiempo sin verse.",
-    "scenario_2": "Alguien se cuela justo delante de ti despues de que llevas rato esperando.",
-    "scenario_3": "Tienes una presentacion importante manana pero no has terminado de prepararte.",
+    "scenario_1": "Un amigo te saluda con una gran sonrisa después de mucho tiempo sin verse.",
+    "scenario_2": "Alguien se cuela justo delante de ti después de que llevas rato esperando.",
+    "scenario_3": "Tienes una presentación importante mañana pero no has terminado de prepararte.",
     "happy": "Feliz",
     "angry": "Enfadado",
     "sad": "Triste",
@@ -123,13 +123,13 @@
     "proud": "Orgulloso"
   },
   "score": {
-    "excellent": "Excelente!",
-    "great": "Genial!",
-    "good": "Bien!",
-    "keep_trying": "Sigue intentando!"
+    "excellent": "¡Excelente!",
+    "great": "¡Genial!",
+    "good": "¡Bien!",
+    "keep_trying": "¡Sigue intentando!"
   },
   "message": {
-    "copy_success": "Enlace copiado!",
+    "copy_success": "¡Enlace copiado!",
     "copy_error": "Error al copiar el enlace."
   },
   "share": {

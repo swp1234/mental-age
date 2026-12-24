@@ -2,7 +2,7 @@
   "app": {
     "title": "Desafio estilo idade mental - 7 minijogos",
     "loading": "Carregando...",
-    "skipLink": "Pular para o conteudo principal"
+    "skipLink": "Pular para o conteúdo principal"
   },
   "meta": {
     "description": "Experimente 7 minijogos de memória, reação, padrões, foco, palavras, emoções e números. Receba uma média transparente; apenas entretenimento.",
@@ -16,7 +16,7 @@
     "title": "Desafio estilo idade mental",
     "subtitle": "7 Mini-Desafios Cognitivos",
     "description": "Complete 7 minijogos e compare suas pontuações por categoria.",
-    "description_2": "Memoria, velocidade, foco, reconhecimento de padroes e mais!",
+    "description_2": "Memória, velocidade, foco, reconhecimento de padrões e mais!",
     "time_estimate": "Tempo: aproximadamente 3 minutos",
     "resultPreview": "Sete minijogos, uma média transparente.",
     "privacyNote": "Sem cadastro · resultados ficam neste dispositivo"
@@ -35,7 +35,7 @@
     "subtitle": "Aguarde um momento, por favor"
   },
   "result": {
-    "score_breakdown": "Detalhamento da Pontuacao",
+    "score_breakdown": "Detalhamento da Pontuação",
     "share": "Compartilhe seu Resultado",
     "related_tests": "Testes Relacionados",
     "moreTests": "Explorar mais",
@@ -56,32 +56,32 @@
     "hspTest": "Teste de Sensibilidade HSP"
   },
   "challenge": {
-    "memory_name": "Memoria",
-    "memory_title": "Grade de Memoria",
-    "memory_instruction": "Memorize as celulas destacadas. Depois que desaparecerem, toque nas mesmas 5 celulas.",
+    "memory_name": "Memória",
+    "memory_title": "Grade de Memória",
+    "memory_instruction": "Memorize as células destacadas. Depois que desaparecerem, toque nas mesmas 5 células.",
     "reaction_name": "Velocidade",
-    "reaction_title": "Velocidade de Reacao",
-    "reaction_instruction": "Espere a tela ficar verde, depois toque o mais rapido que puder!",
+    "reaction_title": "Velocidade de Reação",
+    "reaction_instruction": "Espere a tela ficar verde, depois toque o mais rápido que puder!",
     "reaction_wait": "Espere...",
     "reaction_tap": "TOQUE AGORA!",
     "reaction_early": "Muito cedo! Espere o verde.",
-    "pattern_name": "Padrao",
-    "pattern_title": "Reconhecimento de Padroes",
-    "pattern_instruction": "Encontre a peca que falta para completar o padrao.",
+    "pattern_name": "Padrão",
+    "pattern_title": "Reconhecimento de Padrões",
+    "pattern_instruction": "Encontre a peça que falta para completar o padrão.",
     "word_name": "Palavras",
-    "word_title": "Associacao de Palavras",
-    "word_instruction": "Escolha a palavra mais relacionada com a mostrada. Voce tem 5 segundos!",
+    "word_title": "Associação de Palavras",
+    "word_instruction": "Escolha a palavra mais relacionada com a mostrada. Você tem 5 segundos!",
     "stroop_name": "Foco",
     "stroop_title": "Teste de Foco",
-    "stroop_instruction": "Uma palavra de cor aparecera em uma cor diferente. Toque na COR que voce ve, nao na palavra!",
-    "stroop_hint": "Toque na COR, nao na palavra!",
-    "emotion_name": "Emocao",
+    "stroop_instruction": "Uma palavra de cor aparecerá em uma cor diferente. Toque na COR que você vê, não na palavra!",
+    "stroop_hint": "Toque na COR, não na palavra!",
+    "emotion_name": "Emoção",
     "emotion_title": "Leitura Emocional",
-    "emotion_instruction": "Leia a situacao e identifique a emocao que esta sendo expressa.",
-    "number_name": "Numeros",
-    "number_title": "Memoria de Numeros",
-    "number_instruction": "Lembre a sequencia de numeros mostrada e depois digite de memoria.",
-    "number_input_label": "Digite o numero"
+    "emotion_instruction": "Leia a situação e identifique a emoção que está sendo expressa.",
+    "number_name": "Números",
+    "number_title": "Memória de Números",
+    "number_instruction": "Lembre a sequência de números mostrada e depois digite de memória.",
+    "number_input_label": "Digite o número"
   },
   "word": {
     "sun": "Sol",
@@ -93,7 +93,7 @@
     "chair": "Cadeira",
     "wave": "Onda",
     "pen": "Caneta",
-    "clock": "Relogio",
+    "clock": "Relógio",
     "fire": "Fogo",
     "ice": "Gelo",
     "shoe": "Sapato",
@@ -107,9 +107,9 @@
     "yellow": "Amarelo"
   },
   "emotion": {
-    "scenario_1": "Um amigo acena para voce com um grande sorriso depois de muito tempo sem se ver.",
-    "scenario_2": "Alguem fura a fila bem na sua frente depois de voce ter esperado muito.",
-    "scenario_3": "Voce tem uma apresentacao importante amanha mas ainda nao terminou de se preparar.",
+    "scenario_1": "Um amigo acena para você com um grande sorriso depois de muito tempo sem se ver.",
+    "scenario_2": "Alguém fura a fila bem na sua frente depois de você ter esperado muito.",
+    "scenario_3": "Você tem uma apresentação importante amanhã mas ainda não terminou de se preparar.",
     "happy": "Feliz",
     "angry": "Com raiva",
     "sad": "Triste",
@@ -124,7 +124,7 @@
   },
   "score": {
     "excellent": "Excelente!",
-    "great": "Otimo!",
+    "great": "Ótimo!",
     "good": "Bom!",
     "keep_trying": "Continue tentando!"
   },
@@ -139,7 +139,7 @@
     "canvasTitle": "Desafio estilo idade mental"
   },
   "game": {
-    "back": "DopaBrain Inicio"
+    "back": "DopaBrain Início"
   },
   "about": {
     "summaryTitle": "Guia do Desafio Cerebral: 7 Dimensões e FAQ",
