@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Zihinsel yaş tarzı beyin mücadelesi",
-    "loading": "Yukleniyor...",
+    "loading": "Yükleniyor...",
     "skipLink": "Ana iceriye atla"
   },
   "meta": {
@@ -14,29 +14,29 @@
   },
   "intro": {
     "title": "Zihinsel yaş tarzı mücadele",
-    "subtitle": "7 Bilissel Mini Meydan Okuma",
+    "subtitle": "7 Bilişsel Mini Meydan Okuma",
     "description": "7 beyin mini oyununu tamamlayın ve kategori puanlarını karşılaştırın.",
-    "description_2": "Hafiza, hiz, odaklanma, oruntu tanima ve daha fazlasi!",
-    "time_estimate": "Sure: yaklasik 3 dakika",
+    "description_2": "Hafıza, hız, odaklanma, örüntü tanıma ve daha fazlası!",
+    "time_estimate": "Süre: yaklaşık 3 dakika",
     "resultPreview": "Yedi mini oyun, tek bir şeffaf ortalama puan.",
     "privacyNote": "Kayıt yok · sonuçlar bu cihazda kalır"
   },
   "button": {
     "start": "Beyin mücadelesini başlat",
     "retry": "Tekrar Dene",
-    "submit": "Gonder",
-    "share_download": "Gorsel Indir",
+    "submit": "Gönder",
+    "share_download": "Görsel İndir",
     "share_twitter": "Twitter",
     "share_facebook": "Facebook",
-    "share_copy": "Baglanti Kopyala"
+    "share_copy": "Bağlantı Kopyala"
   },
   "analyzing": {
     "title": "Ortalama puan hesaplanıyor...",
-    "subtitle": "Lutfen bir an bekleyin"
+    "subtitle": "Lütfen bir an bekleyin"
   },
   "result": {
     "score_breakdown": "Skor Analizi",
-    "share": "Sonucunu Paylas",
+    "share": "Sonucunu Paylaş",
     "related_tests": "Ilgili Testler",
     "moreTests": "Daha fazla keşfet",
     "score_label": "Ortalama puan",
@@ -56,35 +56,35 @@
     "hspTest": "HSP Hassasiyet Testi"
   },
   "challenge": {
-    "memory_name": "Hafiza",
-    "memory_title": "Hafiza Izgarasi",
-    "memory_instruction": "Vurgulanan hucreleri ezberle. Kaybolduktan sonra ayni 5 hucreye dokun.",
-    "reaction_name": "Hiz",
-    "reaction_title": "Reaksiyon Hizi",
-    "reaction_instruction": "Ekran yesile donene kadar bekle, sonra olabildigince hizli dokun!",
+    "memory_name": "Hafıza",
+    "memory_title": "Hafıza Izgarası",
+    "memory_instruction": "Vurgulanan hücreleri ezberle. Kaybolduktan sonra aynı 5 hücreye dokun.",
+    "reaction_name": "Hız",
+    "reaction_title": "Reaksiyon Hızı",
+    "reaction_instruction": "Ekran yeşile donene kadar bekle, sonra olabildiğince hızlı dokun!",
     "reaction_wait": "Bekle...",
-    "reaction_tap": "SIMDI DOKUN!",
-    "reaction_early": "Cok erken! Yesili bekle.",
-    "pattern_name": "Oruntu",
-    "pattern_title": "Oruntu Tanima",
-    "pattern_instruction": "Oruntuyu tamamlayan eksik parcayi bul.",
+    "reaction_tap": "ŞİMDİ DOKUN!",
+    "reaction_early": "Çok erken! Yeşili bekle.",
+    "pattern_name": "Örüntü",
+    "pattern_title": "Örüntü Tanıma",
+    "pattern_instruction": "Örüntüyü tamamlayan eksik parçayı bul.",
     "word_name": "Kelimeler",
     "word_title": "Kelime Cagrisimi",
-    "word_instruction": "Gosterilen kelimeyle en cok iliskili kelimeyi sec. 5 saniyen var!",
+    "word_instruction": "Gösterilen kelimeyle en çok ilişkili kelimeyi seç. 5 saniyen var!",
     "stroop_name": "Odak",
     "stroop_title": "Odaklanma Testi",
-    "stroop_instruction": "Bir renk kelimesi farkli bir renkte gorunecek. Kelimeye degil GORDUGON RENGE dokun!",
-    "stroop_hint": "Kelimeye degil, RENGE dokun!",
+    "stroop_instruction": "Bir renk kelimesi farklı bir renkte görünecek. Kelimeye değil GÖRDÜĞÜN RENGE dokun!",
+    "stroop_hint": "Kelimeye değil, RENGE dokun!",
     "emotion_name": "Duygu",
     "emotion_title": "Duygu Okuma",
     "emotion_instruction": "Durumu oku ve ifade edilen duyguyu belirle.",
-    "number_name": "Sayilar",
-    "number_title": "Sayi Hafizasi",
-    "number_instruction": "Gosterilen sayi sirasini hatirla, sonra hafizandan yaz.",
+    "number_name": "Sayılar",
+    "number_title": "Sayı Hafızası",
+    "number_instruction": "Gösterilen sayı sırasını hatırla, sonra hafızandan yaz.",
     "number_input_label": "Sayiyi girin"
   },
   "word": {
-    "sun": "Gunes",
+    "sun": "Güneş",
     "moon": "Ay",
     "table": "Masa",
     "book": "Kitap",
@@ -94,43 +94,43 @@
     "wave": "Dalga",
     "pen": "Kalem",
     "clock": "Saat",
-    "fire": "Ates",
+    "fire": "Ateş",
     "ice": "Buz",
     "shoe": "Ayakkabi",
     "lamp": "Lamba",
     "ring": "Yuzuk"
   },
   "color": {
-    "red": "Kirmizi",
+    "red": "Kırmızı",
     "blue": "Mavi",
-    "green": "Yesil",
-    "yellow": "Sari"
+    "green": "Yeşil",
+    "yellow": "Sarı"
   },
   "emotion": {
-    "scenario_1": "Uzun suredir gormedigin bir arkadagin buyuk bir gulumsemeyle sana el salliyor.",
-    "scenario_2": "Uzun suredir bekledikten sonra birisi tam onunde siraya giriyor.",
-    "scenario_3": "Yarin onemli bir sunum var ama henuz hazirlanmayi bitirmedin.",
+    "scenario_1": "Uzun süredir görmediğin bir arkadaşın büyük bir gülümsemeyle sana el sallıyor.",
+    "scenario_2": "Uzun süredir bekledikten sonra birisi tam önünde sıraya giriyor.",
+    "scenario_3": "Yarın önemli bir sunum var ama henüz hazırlanmayı bitirmedin.",
     "happy": "Mutlu",
-    "angry": "Kizgin",
-    "sad": "Uzgun",
-    "scared": "Korkmus",
-    "surprised": "Sasirmis",
-    "frustrated": "Hayal kirikligi",
+    "angry": "Kızgın",
+    "sad": "Üzgün",
+    "scared": "Korkmuş",
+    "surprised": "Şaşırmış",
+    "frustrated": "Hayal kırıklığı",
     "bored": "Sikilan",
     "excited": "Heyecanli",
     "calm": "Sakin",
-    "anxious": "Endiseli",
+    "anxious": "Endişeli",
     "proud": "Gururlu"
   },
   "score": {
-    "excellent": "Mukemmel!",
+    "excellent": "Mükemmel!",
     "great": "Harika!",
-    "good": "Iyi!",
+    "good": "İyi!",
     "keep_trying": "Devam et!"
   },
   "message": {
-    "copy_success": "Baglanti kopyalandi!",
-    "copy_error": "Baglanti kopyalanamadi."
+    "copy_success": "Bağlantı kopyalandı!",
+    "copy_error": "Bağlantı kopyalanamadı."
   },
   "share": {
     "twitterText": "Yedi beyin mini oyunundaki ortalamam {score}/100. Aynı mücadeleyi dene!",
