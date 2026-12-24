@@ -1,10 +1,12 @@
 // Mental Age-Style Brain Challenge Engine
-// 7 Interactive Cognitive Mini-Challenges
+// Seven short mini-games and a result read from the round just played
 
 class BrainChallengeApp {
     constructor() {
         this.currentChallenge = 0;
         this.scores = []; // 0-100 per challenge
+        this.records = {}; // what happened in each game; memory only
+        this.reading = null;
         this.challengeScore = null;
         this.challenges = [
             'memory', 'reaction', 'pattern',
@@ -209,6 +211,8 @@ class BrainChallengeApp {
         });
         this.currentChallenge = 0;
         this.scores = [];
+        this.records = {};
+        this.reading = null;
         this.challengeScore = null;
         this.resultViewTracked = false;
         this._clearTimers();
@@ -219,8 +223,11 @@ class BrainChallengeApp {
     resetTest() {
         this.currentChallenge = 0;
         this.scores = [];
+        this.records = {};
+        this.reading = null;
         this.challengeScore = null;
         this._clearTimers();
+        this.clearReading();
         this.showScreen('intro-screen');
     }
 
@@ -247,7 +254,7 @@ class BrainChallengeApp {
     runChallenge() {
         const idx = this.currentChallenge;
         if (idx >= this.challenges.length) {
-            this.showAnalyzing();
+            this.calculateResult();
             return;
         }
 
@@ -332,10 +339,11 @@ class BrainChallengeApp {
         }, 1500);
     }
 
-    finishChallenge(score) {
+    finishChallenge(score, record) {
         // Clamp score
         score = Math.max(0, Math.min(100, Math.round(score)));
         this.scores.push(score);
+        this.records[this.challenges[this.currentChallenge]] = record;
 
         this.showScoreFeedback(score, () => {
             this.currentChallenge++;
@@ -379,8 +387,11 @@ class BrainChallengeApp {
             highlighted.forEach(i => cells[i].classList.remove('highlighted'));
 
             const selected = [];
+            const recallStart = performance.now();
+            let submitted = false;
             cells.forEach(cell => {
                 cell.addEventListener('click', () => {
+                    if (submitted) return;
                     const idx = parseInt(cell.dataset.index);
                     if (selected.includes(idx)) {
                         // Deselect
@@ -393,6 +404,8 @@ class BrainChallengeApp {
 
                     // Auto submit when 5 selected
                     if (selected.length === 5) {
+                        submitted = true;
+                        const ms = performance.now() - recallStart;
                         this._setTimeout(() => {
                             // Show results
                             let correct = 0;
@@ -407,7 +420,7 @@ class BrainChallengeApp {
                                 }
                             });
                             this._setTimeout(() => {
-                                this.finishChallenge((correct / 5) * 100);
+                                this.finishChallenge((correct / 5) * 100, { hits: correct, ms });
                             }, 800);
                         }, 300);
                     }
@@ -422,7 +435,8 @@ class BrainChallengeApp {
         const area = document.getElementById('challenge-area');
         area.innerHTML = '';
 
-        const box = document.createElement('div');
+        const box = document.createElement('button');
+        box.type = 'button'; // so it also works from a keyboard
         box.className = 'reaction-area waiting';
         box.textContent = i18n.t('challenge.reaction_wait');
         area.appendChild(box);
@@ -431,17 +445,19 @@ class BrainChallengeApp {
         let startTime = 0;
         let tooEarlyCount = 0;
 
-        // Random delay 2-5 seconds
-        const delay = 2000 + Math.random() * 3000;
-
-        const readyTimer = this._setTimeout(() => {
-            if (state === 'waiting') {
-                state = 'ready';
-                box.className = 'reaction-area ready';
-                box.textContent = i18n.t('challenge.reaction_tap');
-                startTime = performance.now();
-            }
-        }, delay);
+        // Random delay 2-5 seconds, started over after an early tap
+        let readyTimer = null;
+        const waitForGreen = () => {
+            readyTimer = this._setTimeout(() => {
+                if (state === 'waiting') {
+                    state = 'ready';
+                    box.className = 'reaction-area ready';
+                    box.textContent = i18n.t('challenge.reaction_tap');
+                    startTime = performance.now();
+                }
+            }, 2000 + Math.random() * 3000);
+        };
+        waitForGreen();
 
         box.addEventListener('click', () => {
             if (state === 'waiting') {
@@ -455,27 +471,19 @@ class BrainChallengeApp {
                 this._setTimeout(() => {
                     if (tooEarlyCount >= 3) {
                         // Give low score after 3 premature taps
-                        this.finishChallenge(10);
+                        this.finishChallenge(10, { ms: null, early: tooEarlyCount });
                     } else {
                         state = 'waiting';
                         box.className = 'reaction-area waiting';
                         box.textContent = i18n.t('challenge.reaction_wait');
-                        const newDelay = 2000 + Math.random() * 3000;
-                        this._setTimeout(() => {
-                            if (state === 'waiting') {
-                                state = 'ready';
-                                box.className = 'reaction-area ready';
-                                box.textContent = i18n.t('challenge.reaction_tap');
-                                startTime = performance.now();
-                            }
-                        }, newDelay);
+                        waitForGreen();
                     }
                 }, 1000);
             } else if (state === 'ready') {
                 const reactionTime = performance.now() - startTime;
                 state = 'done';
                 box.className = 'reaction-area done';
-                box.textContent = Math.round(reactionTime) + 'ms';
+                box.textContent = Math.floor(reactionTime) + 'ms';
 
                 // Score: <200ms=100, 200-300ms=80, 300-400ms=60, 400-500ms=40, >500ms=20
                 let score;
@@ -486,7 +494,7 @@ class BrainChallengeApp {
                 else score = 20;
 
                 this._setTimeout(() => {
-                    this.finishChallenge(score);
+                    this.finishChallenge(score, { ms: reactionTime, early: tooEarlyCount });
                 }, 800);
             }
         });
@@ -499,11 +507,12 @@ class BrainChallengeApp {
         const patterns = this._getPatternData();
         let round = 0;
         let totalScore = 0;
+        const played = [];
         const totalRounds = 3;
 
         const runRound = () => {
             if (round >= totalRounds) {
-                this.finishChallenge(totalScore / totalRounds);
+                this.finishChallenge(totalScore / totalRounds, { rounds: played });
                 return;
             }
 
@@ -544,6 +553,7 @@ class BrainChallengeApp {
                 btn.addEventListener('click', () => {
                     const elapsed = performance.now() - roundStart;
                     const isCorrect = opt === p.answer;
+                    played.push({ ok: isCorrect, ms: elapsed });
 
                     options.querySelectorAll('button').forEach(b => {
                         b.style.pointerEvents = 'none';
@@ -600,11 +610,12 @@ class BrainChallengeApp {
         const words = this._getWordData();
         let round = 0;
         let totalScore = 0;
+        const played = [];
         const totalRounds = 3;
 
         const runRound = () => {
             if (round >= totalRounds) {
-                this.finishChallenge(totalScore / totalRounds);
+                this.finishChallenge(totalScore / totalRounds, { rounds: played });
                 return;
             }
 
@@ -647,6 +658,7 @@ class BrainChallengeApp {
                     answered = true;
                     clearInterval(timerInterval);
                     const elapsed = performance.now() - roundStart;
+                    played.push({ ok: opt.correct, ms: elapsed });
 
                     options.querySelectorAll('button').forEach(b => {
                         b.style.pointerEvents = 'none';
@@ -686,6 +698,7 @@ class BrainChallengeApp {
                 if (elapsed >= timeLimit && !answered) {
                     answered = true;
                     clearInterval(timerInterval);
+                    played.push({ ok: false, timeout: true });
                     // Time's up
                     options.querySelectorAll('button').forEach(b => {
                         b.style.pointerEvents = 'none';
@@ -746,11 +759,12 @@ class BrainChallengeApp {
         const rounds = this._getStroopData();
         let round = 0;
         let totalScore = 0;
+        const played = [];
         const totalRounds = 5;
 
         const runRound = () => {
             if (round >= totalRounds) {
-                this.finishChallenge(totalScore / totalRounds);
+                this.finishChallenge(totalScore / totalRounds, { rounds: played });
                 return;
             }
 
@@ -787,6 +801,8 @@ class BrainChallengeApp {
                 btn.textContent = i18n.t(opt.key);
                 btn.addEventListener('click', () => {
                     const elapsed = performance.now() - roundStart;
+                    // trap: tapped the color the word names instead of the color shown
+                    played.push({ ok: opt.isAnswer, ms: elapsed, trap: opt.key === s.wordKey });
                     options.querySelectorAll('button').forEach(b => b.style.pointerEvents = 'none');
 
                     if (opt.isAnswer) {
@@ -879,11 +895,12 @@ class BrainChallengeApp {
         const scenarios = this._getEmotionData();
         let round = 0;
         let totalScore = 0;
+        const played = [];
         const totalRounds = 3;
 
         const runRound = () => {
             if (round >= totalRounds) {
-                this.finishChallenge(totalScore / totalRounds);
+                this.finishChallenge(totalScore / totalRounds, { rounds: played });
                 return;
             }
 
@@ -917,6 +934,7 @@ class BrainChallengeApp {
                 btn.className = 'emotion-option';
                 btn.textContent = i18n.t(opt.key);
                 btn.addEventListener('click', () => {
+                    played.push({ ok: opt.correct });
                     options.querySelectorAll('button').forEach(b => b.style.pointerEvents = 'none');
 
                     if (opt.correct) {
@@ -989,7 +1007,7 @@ class BrainChallengeApp {
             if (digitCount > maxDigits) {
                 // Calculate score: 3 correct=20, 4=40, 5=60, 6=80, 7=100
                 const score = Math.round((bestCorrect / maxDigits) * 100);
-                this.finishChallenge(score);
+                this.finishChallenge(score, { best: bestCorrect, missed: null });
                 return;
             }
 
@@ -1042,7 +1060,10 @@ class BrainChallengeApp {
                 area.appendChild(inputWrap);
                 input.focus();
 
+                let checked = false;
                 const checkAnswer = () => {
+                    if (checked) return; // Enter pressed twice must not count twice
+                    checked = true;
                     const answer = input.value.trim();
                     if (answer === num) {
                         bestCorrect = digitCount;
@@ -1058,7 +1079,7 @@ class BrainChallengeApp {
                         // End number memory
                         this._setTimeout(() => {
                             const score = Math.round((bestCorrect / maxDigits) * 100);
-                            this.finishChallenge(score);
+                            this.finishChallenge(score, { best: bestCorrect, missed: digitCount });
                         }, 800);
                     }
                 };
@@ -1073,14 +1094,7 @@ class BrainChallengeApp {
         runRound();
     }
 
-    // ========== ANALYZING & RESULT ==========
-
-    showAnalyzing() {
-        this.showScreen('analyzing-screen');
-        this._setTimeout(() => {
-            this.calculateResult();
-        }, 2500);
-    }
+    // ========== RESULT ==========
 
     calculateResult() {
         // Transparent composite: arithmetic mean of the seven visible challenge scores.
@@ -1094,33 +1108,26 @@ class BrainChallengeApp {
             });
         }
 
-        this._setTimeout(() => {
-            this.showScreen('result-screen');
-            this.displayResult();
-        }, 500);
+        this.reading = BrainReading.describe(this.scores, this.records);
+        this.showScreen('result-screen');
+        this.displayResult();
+        this.createConfetti();
     }
 
     displayResult() {
         const scoreEl = document.getElementById('result-score');
         if (scoreEl) scoreEl.textContent = this.challengeScore;
 
-        const titleEl = document.getElementById('result-title');
-        if (titleEl) titleEl.textContent = i18n.t('result.session_summary');
+        const context = document.getElementById('result-context');
+        if (context) context.textContent = i18n.t('result.score_context').replace('{score}', this.challengeScore);
 
-        const taglineEl = document.getElementById('result-tagline');
-        if (taglineEl) taglineEl.textContent = i18n.t('result.score_context').replace('{score}', this.challengeScore);
-
-        const descEl = document.getElementById('result-description');
-        if (descEl) descEl.innerHTML = '<p>' + i18n.t('result.description') + '</p>';
+        this.renderReading();
 
         // Radar chart
         this.drawRadarChart();
 
         // Score breakdown
         this.displayScoreBreakdown();
-
-        // Confetti
-        this.createConfetti();
 
         this.ensureResultAdLoaded();
         this.configureRelatedLinks();
@@ -1139,6 +1146,141 @@ class BrainChallengeApp {
         // Auto Ads owns placement and paid-impression measurement.
     }
 
+    // ========== READING OF THIS ROUND ==========
+
+    readingText(key, values = {}) {
+        return Object.entries(values).reduce(
+            (text, [name, value]) => text.replace(`{${name}}`, value),
+            i18n.t(`reading.${key}`)
+        );
+    }
+
+    // Rounded down, so 1.96 s is never shown as 2.0 s beside "under 2 seconds".
+    seconds(ms) {
+        return new Intl.NumberFormat(i18n.getCurrentLanguage(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+            .format(Math.floor(ms / 100) / 10);
+    }
+
+    // The measured values of one game.
+    recordParts(game) {
+        const r = this.records[game];
+        const text = (key, values) => this.readingText(`record.${key}`, values);
+        const rounds = r.rounds || [];
+        const timed = rounds.filter(x => typeof x.ms === 'number');
+        const parts = [];
+        if (game === 'memory') {
+            parts.push(text('squares', { n: r.hits }), text('pick', { s: this.seconds(r.ms) }));
+        } else if (game === 'reaction') {
+            if (r.ms !== null) parts.push(text('time', { n: Math.floor(r.ms) }));
+            if (r.early) parts.push(text('early', { n: r.early }));
+        } else if (game === 'number') {
+            parts.push(r.best ? text('digits', { n: r.best }) : text('missed', { n: r.missed }));
+        } else {
+            parts.push(text('right', { n: rounds.filter(x => x.ok).length, t: rounds.length }));
+            if (timed.length) parts.push(text('average', { s: this.seconds(timed.reduce((a, x) => a + x.ms, 0) / timed.length) }));
+            const timeouts = rounds.filter(x => x.timeout).length;
+            const traps = rounds.filter(x => x.trap).length;
+            if (timeouts) parts.push(text('timeout', { n: timeouts }));
+            if (traps) parts.push(text('trap', { n: traps }));
+        }
+        return parts.join(' · ');
+    }
+
+    renderReading() {
+        const reading = this.reading;
+        if (!reading) return;
+        const text = (key, values) => this.readingText(key, values);
+        const el = (tag, className, content) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (content) node.textContent = content;
+            return node;
+        };
+        const gameName = game => i18n.t(`challenge.${game}_title`);
+        const scoreOf = game => this.scores[this.challenges.indexOf(game)];
+        const list = pairs => {
+            const dl = el('dl', 'reading-values');
+            pairs.forEach(([name, value]) => {
+                const row = el('div');
+                row.append(el('dt', '', name), el('dd', '', String(value)));
+                dl.append(row);
+            });
+            return dl;
+        };
+        const play = (game, withRecord) => {
+            const box = el('div', 'reading-game');
+            const head = el('p', 'reading-name');
+            head.append(el('span', '', gameName(game)), el('strong', '', String(scoreOf(game))));
+            box.append(head);
+            if (withRecord) box.append(el('p', 'reading-record', this.recordParts(game)));
+            box.append(el('p', '', text(`play.${game}_${reading.outcome[game]}`)));
+            return box;
+        };
+
+        document.getElementById('result-title').textContent = text(`title.${reading.title}`);
+        const lead = [text(`spread.${reading.spread}`)];
+        if (reading.kind) lead.push(text(`kind.${reading.kind}`));
+        document.getElementById('result-tagline').replaceChildren(...lead.map(line => el('span', 'reading-line', line)));
+
+        const cards = document.getElementById('reading-cards');
+        cards.replaceChildren();
+        if (!reading.even) {
+            [['best', reading.tops], ['low', reading.lows]].forEach(([side, games]) => {
+                const card = el('section', `reading-card reading-${side}`);
+                card.append(el('h2', '', text(`label.${side}${games.length > 1 ? 'Tie' : ''}`)));
+                if (games.length <= 2) games.forEach(game => card.append(play(game, true)));
+                else card.append(list(games.map(game => [gameName(game), scoreOf(game)])));
+                cards.append(card);
+            });
+        }
+        const tip = el('section', 'reading-card reading-tip');
+        tip.append(el('h2', '', text('label.tip')));
+        if (reading.tip.game) tip.append(el('p', 'reading-record', gameName(reading.tip.game)));
+        tip.append(el('p', '', text(`tip.${reading.tip.key}`)));
+        cards.append(tip);
+
+        const more = document.getElementById('reading-details');
+        const { pace, flow, kinds } = reading;
+        const block = (label, ...nodes) => {
+            const section = el('section', 'reading-block');
+            section.append(el('h3', '', text(`label.${label}`)), ...nodes);
+            return section;
+        };
+        const paceParts = [text('record.right', { n: pace.right, t: pace.total })];
+        if (pace.rightAvg !== null) paceParts.push(text('record.rightAvg', { s: this.seconds(pace.rightAvg) }));
+        if (pace.wrongAvg !== null) paceParts.push(text('record.wrongAvg', { s: this.seconds(pace.wrongAvg) }));
+        if (pace.timeouts) paceParts.push(text('record.timeout', { n: pace.timeouts }));
+        const inSeconds = ms => text('record.average', { s: this.seconds(ms) });
+        more.replaceChildren(
+            block('kinds',
+                el('p', 'reading-record', text('record.range', { a: reading.high, b: reading.low })),
+                list(['choose', 'hold', 'tap'].map(k => [text(`label.${k}`), Math.round(kinds[k])]))),
+            block('pace', el('p', 'reading-record', paceParts.join(' · ')), el('p', '', text(`pace.${pace.key}`))),
+            block('flow',
+                list([[text('label.firstThree'), Math.round(flow.first)], [text('label.lastThree'), Math.round(flow.last)]]),
+                el('p', '', text(`flow.${flow.key}`)),
+                list([[text('label.focusFirst'), inSeconds(flow.focusFirst)], [text('label.focusLast'), inSeconds(flow.focusLast)]]),
+                el('p', '', text(`flow.${flow.focusKey}`)))
+        );
+        if (reading.others.length) {
+            more.append(block(reading.even ? 'all' : 'others', ...reading.others.map(game => play(game, false))));
+        }
+        document.getElementById('reading-more-label').textContent = text('label.more');
+    }
+
+    clearReading() {
+        ['result-title', 'result-tagline', 'reading-cards', 'reading-details', 'scores-list'].forEach(id => {
+            document.getElementById(id)?.replaceChildren();
+        });
+        const more = document.getElementById('reading-more');
+        if (more) more.open = false;
+    }
+
+    // A theme color for canvas drawing.
+    themeColor(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
     // ========== RADAR CHART ==========
 
     drawRadarChart() {
@@ -1149,7 +1291,7 @@ class BrainChallengeApp {
         const h = canvas.height;
         const cx = w / 2;
         const cy = h / 2;
-        const radius = Math.min(w, h) / 2 - 40;
+        const radius = Math.min(w, h) / 2 - 52;
 
         ctx.clearRect(0, 0, w, h);
 
@@ -1171,7 +1313,7 @@ class BrainChallengeApp {
                 if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
-            ctx.strokeStyle = 'rgba(70,95,115,0.3)';
+            ctx.strokeStyle = this.themeColor('--t-line-strong');
             ctx.lineWidth = 1;
             ctx.stroke();
         }
@@ -1182,7 +1324,7 @@ class BrainChallengeApp {
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
-            ctx.strokeStyle = 'rgba(70,95,115,0.3)';
+            ctx.strokeStyle = this.themeColor('--t-line-strong');
             ctx.lineWidth = 1;
             ctx.stroke();
         }
@@ -1198,9 +1340,11 @@ class BrainChallengeApp {
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
         }
-        ctx.fillStyle = 'rgba(8, 145, 178, 0.25)';
+        ctx.globalAlpha = 0.25;
+        ctx.fillStyle = this.themeColor('--t-accent');
         ctx.fill();
-        ctx.strokeStyle = '#0891b2';
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = this.themeColor('--t-accent');
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -1212,12 +1356,12 @@ class BrainChallengeApp {
             const y = cy + r * Math.sin(angle);
             ctx.beginPath();
             ctx.arc(x, y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = this.themeColor('--t-accent');
             ctx.fill();
         }
 
         // Draw labels
-        ctx.fillStyle = '#5F7484';
+        ctx.fillStyle = this.themeColor('--t-body');
         ctx.font = '12px -apple-system, sans-serif';
         ctx.textAlign = 'center';
         for (let i = 0; i < n; i++) {
@@ -1225,7 +1369,8 @@ class BrainChallengeApp {
             const labelR = radius + 24;
             const x = cx + labelR * Math.cos(angle);
             const y = cy + labelR * Math.sin(angle);
-            ctx.fillText(labels[i], x, y + 4);
+            const half = ctx.measureText(labels[i]).width / 2 + 4; // keep long names inside the canvas
+            ctx.fillText(labels[i], Math.min(w - half, Math.max(half, x)), y + 4);
         }
     }
 
@@ -1247,7 +1392,11 @@ class BrainChallengeApp {
 
             const name = document.createElement('div');
             name.className = 'score-name';
-            name.textContent = i18n.t(`challenge.${c}_name`);
+            name.textContent = i18n.t(`challenge.${c}_title`);
+
+            const record = document.createElement('div');
+            record.className = 'score-record';
+            record.textContent = this.recordParts(c);
 
             const bar = document.createElement('div');
             bar.className = 'score-bar';
@@ -1257,6 +1406,7 @@ class BrainChallengeApp {
             bar.appendChild(fill);
 
             info.appendChild(name);
+            info.appendChild(record);
             info.appendChild(bar);
 
             const value = document.createElement('div');
@@ -1340,82 +1490,11 @@ class BrainChallengeApp {
         const canvas = document.getElementById('result-canvas');
         if (!canvas) return;
 
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-
-        // Background
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, '#1a1a2e');
-        bgGrad.addColorStop(1, '#16213e');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Accent bar
-        const hGrad = ctx.createLinearGradient(0, 0, w, 0);
-        hGrad.addColorStop(0, '#0891b2');
-        hGrad.addColorStop(1, '#22d3ee');
-        ctx.fillStyle = hGrad;
-        ctx.fillRect(0, 0, w, 8);
-
-        // Subtitle
-        ctx.fillStyle = '#a0a0c0';
-        ctx.font = '600 32px Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(i18n.t('share.canvasSubtitle') || 'My Seven-Challenge Score', w / 2, 80);
-
-        // Transparent average score
-        ctx.fillStyle = '#0891b2';
-        ctx.font = 'bold 160px Arial, sans-serif';
-        ctx.fillText(String(this.challengeScore), w / 2, 260);
-
-        // Emoji
-        ctx.font = '72px Arial, sans-serif';
-        ctx.fillText('🧠', w / 2, 360);
-
-        // Category name
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 44px Arial, sans-serif';
-        ctx.fillText(i18n.t(catData.nameKey), w / 2, 430);
-
-        // Tagline
-        ctx.fillStyle = '#a0a0c0';
-        ctx.font = '24px Arial, sans-serif';
-        this._wrapCanvasText(ctx, i18n.t(catData.taglineKey), w / 2, 475, w - 120, 30);
-
-        // Mini radar (simplified bars)
-        const barY = 550;
-        const barW = 60;
-        const barGap = (w - 120 - barW * 7) / 6;
-        ctx.font = '18px Arial, sans-serif';
-        this.challenges.forEach((c, i) => {
-            const x = 60 + i * (barW + barGap);
-            const maxH = 120;
-            const fillH = (this.scores[i] / 100) * maxH;
-
-            // Bar bg
-            ctx.fillStyle = '#334466';
-            ctx.fillRect(x, barY, barW, maxH);
-
-            // Bar fill
-            ctx.fillStyle = '#0891b2';
-            ctx.fillRect(x, barY + maxH - fillH, barW, fillH);
-
-            // Icon
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            ctx.fillText(this.challengeIcons[i], x + barW / 2, barY + maxH + 25);
-        });
-
-        // Watermark
-        ctx.fillStyle = '#0891b2';
-        ctx.font = 'bold 22px Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('dopabrain.com/mental-age/', w / 2, h - 30);
+        this.drawResultImage(canvas);
 
         // Download
         const link = document.createElement('a');
-        link.download = `brain-challenge-score-${this.challengeScore}.png`;
+        link.download = 'brain-challenge-result.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
 
@@ -1426,21 +1505,94 @@ class BrainChallengeApp {
         }
     }
 
-    _wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-        const words = text.split(' ');
-        let line = '';
-        let currentY = y;
-        for (let i = 0; i < words.length; i++) {
-            const test = line + words[i] + ' ';
-            if (ctx.measureText(test).width > maxWidth && i > 0) {
-                ctx.fillText(line.trim(), x, currentY);
-                line = words[i] + ' ';
-                currentY += lineHeight;
-            } else {
-                line = test;
+    // The picture people save: headline, the two key sentences and the seven scores.
+    drawResultImage(canvas) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const c = name => this.themeColor(name);
+        const fonts = getComputedStyle(document.body).fontFamily || 'sans-serif';
+        const { title, spread, kind } = this.reading;
+        const lead = [this.readingText(`spread.${spread}`)];
+        if (kind) lead.push(this.readingText(`kind.${kind}`));
+
+        ctx.fillStyle = c('--t-bg');
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = c('--t-surface');
+        ctx.fillRect(40, 40, w - 80, h - 80);
+        ctx.fillStyle = c('--t-accent');
+        ctx.fillRect(40, 40, w - 80, 10);
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = c('--t-muted');
+        ctx.font = `600 30px ${fonts}`;
+        ctx.fillText(i18n.t('share.canvasSubtitle'), w / 2, 112);
+        ctx.fillStyle = c('--t-ink');
+        ctx.font = `800 130px ${fonts}`;
+        ctx.fillText(String(this.challengeScore), w / 2, 240);
+
+        let y = this.fitCanvasText(ctx, title && this.readingText(`title.${title}`), { x: w / 2, y: 312, width: w - 180, size: 48, weight: 800, lines: 2, fonts });
+        ctx.fillStyle = c('--t-body');
+        lead.forEach(line => {
+            y = this.fitCanvasText(ctx, line, { x: w / 2, y: y + 14, width: w - 180, size: 30, weight: 400, lines: 3, fonts });
+        });
+
+        const top = 690;
+        const rowH = 43;
+        this.challenges.forEach((game, i) => {
+            const rowY = top + i * rowH;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = c('--t-body');
+            this.fitCanvasText(ctx, i18n.t(`challenge.${game}_title`), { x: 90, y: rowY + 20, width: 400, size: 26, weight: 600, lines: 1, fonts });
+            ctx.fillStyle = c('--t-track');
+            ctx.fillRect(510, rowY, 390, 22);
+            ctx.fillStyle = c('--t-accent');
+            ctx.fillRect(510, rowY, 390 * this.scores[i] / 100, 22);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = c('--t-ink');
+            ctx.font = `700 26px ${fonts}`;
+            ctx.fillText(String(this.scores[i]), 990, rowY + 20);
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = c('--t-muted');
+        ctx.font = `600 24px ${fonts}`;
+        ctx.fillText('dopabrain.com/mental-age/', w / 2, h - 62);
+    }
+
+    // Draws wrapped text no taller than `lines`, shrinking it when needed. Returns the y after the last line.
+    fitCanvasText(ctx, text, { x, y, width, size, weight, lines, fonts }) {
+        let rows;
+        for (let px = size; ; px -= 2) {
+            ctx.font = `${weight} ${px}px ${fonts}`;
+            rows = this.wrapCanvasText(ctx, text, width);
+            if ((rows.length <= lines && rows.every(row => ctx.measureText(row).width <= width)) || px <= 16) {
+                rows.forEach((row, i) => ctx.fillText(row, x, y + i * px * 1.35));
+                return y + rows.length * px * 1.35;
             }
         }
-        ctx.fillText(line.trim(), x, currentY);
+    }
+
+    wrapCanvasText(ctx, text, width) {
+        const lang = i18n.getCurrentLanguage();
+        let words;
+        if ((lang === 'ja' || lang === 'zh') && window.Intl && Intl.Segmenter) {
+            // No spaces to break at; punctuation stays with the word before it.
+            words = [];
+            for (const { segment, isWordLike } of new Intl.Segmenter(lang, { granularity: 'word' }).segment(text)) {
+                if (!isWordLike && words.length && !/[「“（]/.test(segment)) words[words.length - 1] += segment;
+                else words.push(segment);
+            }
+        } else {
+            words = lang === 'ja' || lang === 'zh' ? [...text] : text.split(/(?<= )/);
+        }
+        const rows = [''];
+        words.forEach(word => {
+            const next = rows[rows.length - 1] + word;
+            if (rows[rows.length - 1] && ctx.measureText(next.trimEnd()).width > width) rows.push(word);
+            else rows[rows.length - 1] = next;
+        });
+        return rows.map(row => row.trim());
     }
 
     // ========== THEME ==========
@@ -1460,6 +1612,7 @@ class BrainChallengeApp {
                 html.setAttribute('data-theme', next);
                 localStorage.setItem('app-theme', next);
                 this.updateThemeButton(next);
+                if (this.challengeScore !== null) this.drawRadarChart();
             });
         }
     }

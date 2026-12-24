@@ -110,11 +110,11 @@
     <meta name="theme-color" content="#E4EDF2">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261225a">
 
     <!-- Preload critical scripts -->
-    <link rel="preload" href="js/i18n.js" as="script">
-    <link rel="preload" href="js/app.js" as="script">
+    <link rel="preload" href="js/i18n.js?v=20261225a" as="script">
+    <link rel="preload" href="js/app.js?v=20261225a" as="script">
   <link rel="stylesheet" id="dopabrain-theme-d-css" href="/portal/css/theme-d.css?v=20261223c">
   <link rel="stylesheet" id="dopabrain-domains-css" href="/portal/css/domains.css?v=20261224">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'">
@@ -163,15 +163,17 @@
                 <div class="dx-stage" aria-hidden="true"><img class="dx-char" src="/portal/img/domains/brain/mental-age.svg" alt="" width="240" height="180"></div>
 
                 <h1 class="intro-title" data-i18n="intro.title">Mental Age-Style Challenge</h1>
-                <p class="intro-subtitle" data-i18n="intro.subtitle">7 Cognitive Mini-Challenges</p>
+                <p class="intro-subtitle" data-i18n="intro.subtitle">Seven short mini-games</p>
 
                 <!-- Result Preview Teaser -->
                 <div class="result-preview-teaser">
-                    <p class="teaser-text" data-i18n="intro.resultPreview">Seven mini-games, one transparent average score.</p>
+                    <p class="teaser-text" data-i18n="intro.resultPreview">You get a record for each game and a look at what happened this round.</p>
                 </div>
 
+                <button id="start-btn" class="btn btn-primary btn-cta-pulse" data-i18n="button.start">Start the Brain Challenge</button>
+                <p class="time-estimate" data-i18n="intro.time_estimate">Takes about 3 minutes</p>
                 <div class="intro-description">
-                    <p data-i18n="intro.description">Complete 7 brain mini-games and compare your category scores.</p>
+                    <p data-i18n="intro.description">Play seven mini-games in a row, then see which one went best and where you got stuck.</p>
                     <p data-i18n="intro.description_2">Memory, speed, focus, pattern recognition and more!</p>
                 </div>
 
@@ -191,8 +193,6 @@
                     <span class="social-proof-text" data-i18n="intro.privacyNote">No signup · results stay on this device</span>
                 </div>
 
-                <button id="start-btn" class="btn btn-primary btn-cta-pulse" data-i18n="button.start">Start the Brain Challenge</button>
-                <p class="time-estimate" data-i18n="intro.time_estimate">Takes about 3 minutes</p>
             </div>
         </div>
 
@@ -224,24 +224,6 @@
             </div>
         </div>
 
-        <!-- Analyzing Screen -->
-        <div id="analyzing-screen" class="screen">
-            <div class="analyzing-content">
-                <div class="brain-scan">
-                    <div class="brain-scan-circle"></div>
-                    <div class="brain-scan-wave"></div>
-                    <span class="brain-scan-text">🧠</span>
-                </div>
-                <h2 data-i18n="analyzing.title">Calculating your average score...</h2>
-                <p data-i18n="analyzing.subtitle">Please wait a moment</p>
-                <div class="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-
         <!-- Result Screen -->
         <div id="result-screen" class="screen">
             <div class="result-content">
@@ -250,8 +232,24 @@
                 <div class="result-header">
                     <div class="score-display" id="result-score">0</div>
                     <p class="score-label" data-i18n="result.score_label">Average Score</p>
-                    <h1 id="result-title" class="result-title"></h1>
-                    <p id="result-tagline" class="result-tagline"></p>
+                    <p id="result-context" class="result-context"></p>
+                    <div data-answer-reading>
+                        <h1 id="result-title" class="result-title"></h1>
+                        <p id="result-tagline" class="result-tagline"></p>
+                    </div>
+                </div>
+
+                <!-- What happened in this round -->
+                <div id="reading-cards" class="reading-cards" data-answer-reading></div>
+                <details id="reading-more" class="reading-more" data-answer-reading>
+                    <summary><span id="reading-more-label">See how the round went</span></summary>
+                    <div id="reading-details"></div>
+                </details>
+
+                <!-- Score Breakdown -->
+                <div class="scores-section">
+                    <h3 data-i18n="result.score_breakdown">Record for each game</h3>
+                    <div id="scores-list" class="scores-list" data-answer-reading></div>
                 </div>
 
                 <!-- Radar Chart -->
@@ -260,14 +258,7 @@
                     <canvas id="radar-chart" width="300" height="300"></canvas>
                 </div>
 
-                <div class="result-description" id="result-description"></div>
                 <p id="result-boundary-note" class="result-boundary-note">Entertainment result: the average reflects only these seven mini-games and is not a clinical mental-age, IQ, or brain-age assessment.</p>
-
-                <!-- Score Breakdown -->
-                <div class="scores-section">
-                    <h3 data-i18n="result.score_breakdown">Score Breakdown</h3>
-                    <div id="scores-list" class="scores-list"></div>
-                </div>
 
                 <!-- Share Section -->
                 <div class="share-section">
@@ -294,7 +285,7 @@
                     <a href="/iq-test/" class="related-card" style="--card-color: #2ecc71"><span class="related-emoji">📐</span><span class="related-name" data-i18n="related.iqTest">IQ Test</span></a>
                     <a href="/stress-response/" class="related-card" style="--card-color: #6366f1"><span class="related-emoji">⚡</span><span class="related-name" data-i18n="related.stressResponse">Stress Response Test</span></a>
                     <a href="/hsp-test/" class="related-card" style="--card-color: #ec4899"><span class="related-emoji">🌸</span><span class="related-name" data-i18n="related.hspTest">HSP Sensitivity Test</span></a>
-                    <a id="mental-age-guide-link" href="/portal/blog/en/mental-age-test-brain-quiz-guide.html?surface=mental_age_result_guide" class="related-card guide-card" style="--card-color:#0891b2"><span class="related-emoji">📖</span><span id="mental-age-guide-label" class="related-name">How to interpret this result safely</span></a>
+                    <a id="mental-age-guide-link" href="/portal/blog/en/mental-age-test-brain-quiz-guide.html?surface=mental_age_result_guide" class="related-card guide-card" style="--card-color:#0891b2"><span class="related-emoji">📖</span><span id="mental-age-guide-label" class="related-name">Mental age quiz about your habits</span></a>
                   </div>
                 </div>
 
@@ -309,39 +300,39 @@
 
     <!-- Footer with Home Link -->
 
-    <!-- About & Cognitive Dimensions Section -->
+    <!-- About this game -->
     <section class="about-section collapsible-section" id="about-section" style="max-width:480px;margin:24px auto 16px;padding:0 12px;box-sizing:border-box;">
       <details class="about-test faq-accordion" open style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;text-align:left;">
-        <summary data-i18n="about.summaryTitle" style="min-height:48px;padding:14px 18px;color:#38bdf8;cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;touch-action:manipulation;">About This Brain Challenge & Cognitive Dimensions</summary>
+        <summary data-i18n="about.summaryTitle" style="min-height:48px;padding:14px 18px;color:#38bdf8;cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;touch-action:manipulation;">About this brain game: the seven games and common questions</summary>
         <div class="about-content faq-content" style="padding:0 18px 20px;box-sizing:border-box;">
           <h3 class="about-heading" data-i18n="about.howItWorksHeading" style="font-size:15px;color:#fff;margin:12px 0 8px;font-weight:700;border-left:3px solid #0891b2;padding-left:8px;">How the Challenge Works</h3>
-          <p data-i18n="about.howItWorksDesc" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">This interactive session comprises seven timed cognitive mini-challenges testing distinct mental processing domains: visual memory, reaction speed, pattern matching, word recognition, focus under interference (Stroop effect), emotional perception, and rapid number sequencing. Scores reflect an arithmetic mean across all completed rounds.</p>
-          <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #0891b2;padding-left:10px;margin:12px 0 16px;line-height:1.6;">Recreational Boundary: This game is an entertainment challenge. It does not measure biological brain age, clinical neurological status, or standardized IQ.</p>
+          <p data-i18n="about.howItWorksDesc" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">You play seven short games in a row. Each one gives 0 to 100 points by fixed rules, and the number at the top is the plain average of the seven. The result text is chosen from this round: how many you got right, how long you took and how often you tapped early.</p>
+          <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #0891b2;padding-left:10px;margin:12px 0 16px;line-height:1.6;">This is a game for fun. It does not measure mental age, brain age, intelligence or health.</p>
 
-          <h3 class="about-heading" data-i18n="about.domainsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #0891b2;padding-left:8px;">7 Cognitive Processing Domains</h3>
+          <h3 class="about-heading" data-i18n="about.domainsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #0891b2;padding-left:8px;">What you do in the seven games</h3>
           <ul class="about-list" style="list-style:none;padding:0;margin:0 0 16px;">
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d1Title">1. Memory:</strong> <span data-i18n="about.d1Desc">Short-term visual recall and spatial pattern retention.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d2Title">2. Speed:</strong> <span data-i18n="about.d2Desc">Sensorimotor reaction latency and psychomotor alertness.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d3Title">3. Pattern:</strong> <span data-i18n="about.d3Desc">Inductive reasoning and visual symmetry discrimination.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d4Title">4. Words:</strong> <span data-i18n="about.d4Desc">Lexical access speed and verbal fluency retrieval.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d5Title">5. Focus:</strong> <span data-i18n="about.d5Desc">Inhibitory control against cognitive interference (Stroop effect).</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d6Title">6. Emotion:</strong> <span data-i18n="about.d6Desc">Micro-expression decoding and emotional cue identification.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d7Title">7. Numbers:</strong> <span data-i18n="about.d7Desc">Working memory manipulation and rapid numerical ordering.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d1Title">1. Memory Grid:</strong> <span data-i18n="about.d1Desc">Five of 16 squares light up for 3 seconds. Tap the same five.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d2Title">2. Reaction Speed:</strong> <span data-i18n="about.d2Desc">Tap when the box turns green. The time until your tap is recorded.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d3Title">3. Pattern Recognition:</strong> <span data-i18n="about.d3Desc">Find the missing piece in a row, three times.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d4Title">4. Word Association:</strong> <span data-i18n="about.d4Desc">Pick the partner of three words, with 5 seconds for each.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d5Title">5. Focus Test:</strong> <span data-i18n="about.d5Desc">Color names appear in a different color. Five times, pick the color you see, not the word.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d6Title">6. Emotional Reading:</strong> <span data-i18n="about.d6Desc">Read three short scenes and pick the feeling that fits.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.d7Title">7. Number Memory:</strong> <span data-i18n="about.d7Desc">Remember numbers that grow from 3 to 7 digits. One mistake ends the game.</span></li>
           </ul>
 
           <h3 class="about-heading faq-heading" data-i18n="about.faqTitle" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #0891b2;padding-left:8px;">Frequently Asked Questions</h3>
           <div class="faq-section" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq1Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Does this challenge measure chronological or biological mental age?</strong>
-              <p class="about-faq-a" data-i18n="about.faq1A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: No. The score is a recreational performance metric summarizing mini-game speed and accuracy. It does not determine clinical brain health or formal IQ.</p>
+              <strong class="about-faq-q" data-i18n="about.faq1Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Does this score tell me my mental age?</strong>
+              <p class="about-faq-a" data-i18n="about.faq1A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">No. It is only the average of seven game scores, and it cannot be turned into an age.</p>
             </div>
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq2Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Can cognitive performance vary throughout the day?</strong>
-              <p class="about-faq-a" data-i18n="about.faq2A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Yes. Arousal levels, sleep quality, circadian rhythms, caffeine, and sensory fatigue significantly influence reaction speed and working memory bandwidth.</p>
+              <strong class="about-faq-q" data-i18n="about.faq2Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Why is my score different from last time?</strong>
+              <p class="about-faq-a" data-i18n="about.faq2A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">The squares, the numbers and the wait for green change every round. In most of the games a single mistake takes off 20 to 33 points, so the average moves easily.</p>
             </div>
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq3Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Are my test answers or scores saved?</strong>
-              <p class="about-faq-a" data-i18n="about.faq3A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: All mini-game evaluations occur entirely within your local browser runtime. No individual choices or scores are ever transmitted to external servers.</p>
+              <strong class="about-faq-q" data-i18n="about.faq3Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Are my answers or scores saved?</strong>
+              <p class="about-faq-a" data-i18n="about.faq3A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">No. They stay only while this page is open and disappear when you play again or close it. Visit statistics do not include your scores.</p>
             </div>
           </div>
 
@@ -360,8 +351,9 @@
     </footer>
 
 
-    <script src="js/i18n.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/i18n.js?v=20261225a" defer></script>
+    <script src="js/reading.js?v=20261225a" defer></script>
+    <script src="js/app.js?v=20261225a" defer></script>
     <script src="/portal/js/cross-promo.js" defer></script>
     <script src="/portal/js/pwa-install.js" defer></script>
   <script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
