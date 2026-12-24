@@ -2,7 +2,7 @@
   "app": {
     "title": "Zihinsel yaş tarzı beyin mücadelesi",
     "loading": "Yükleniyor...",
-    "skipLink": "Ana iceriye atla"
+    "skipLink": "Ana içeriğe atla"
   },
   "meta": {
     "description": "Hafıza, tepki, örüntü, odak, kelime, duygu ve sayı alanlarında 7 mini oyun deneyin. Şeffaf ortalama puan alın; yalnızca eğlence amaçlıdır.",
@@ -37,7 +37,7 @@
   "result": {
     "score_breakdown": "Skor Analizi",
     "share": "Sonucunu Paylaş",
-    "related_tests": "Ilgili Testler",
+    "related_tests": "İlgili Testler",
     "moreTests": "Daha fazla keşfet",
     "score_label": "Ortalama puan",
     "challenge_profile": "Mücadele profili",
@@ -69,7 +69,7 @@
     "pattern_title": "Örüntü Tanıma",
     "pattern_instruction": "Örüntüyü tamamlayan eksik parçayı bul.",
     "word_name": "Kelimeler",
-    "word_title": "Kelime Cagrisimi",
+    "word_title": "Kelime Çağrışımı",
     "word_instruction": "Gösterilen kelimeyle en çok ilişkili kelimeyi seç. 5 saniyen var!",
     "stroop_name": "Odak",
     "stroop_title": "Odaklanma Testi",
@@ -81,7 +81,7 @@
     "number_name": "Sayılar",
     "number_title": "Sayı Hafızası",
     "number_instruction": "Gösterilen sayı sırasını hatırla, sonra hafızandan yaz.",
-    "number_input_label": "Sayiyi girin"
+    "number_input_label": "Sayıyı girin"
   },
   "word": {
     "sun": "Güneş",
@@ -96,9 +96,9 @@
     "clock": "Saat",
     "fire": "Ateş",
     "ice": "Buz",
-    "shoe": "Ayakkabi",
+    "shoe": "Ayakkabı",
     "lamp": "Lamba",
-    "ring": "Yuzuk"
+    "ring": "Yüzük"
   },
   "color": {
     "red": "Kırmızı",
@@ -116,8 +116,8 @@
     "scared": "Korkmuş",
     "surprised": "Şaşırmış",
     "frustrated": "Hayal kırıklığı",
-    "bored": "Sikilan",
-    "excited": "Heyecanli",
+    "bored": "Sıkılan",
+    "excited": "Heyecanlı",
     "calm": "Sakin",
     "anxious": "Endişeli",
     "proud": "Gururlu"
