@@ -1481,13 +1481,12 @@ class BrainChallengeApp {
             .replace('{score}', this.challengeScore)
             .replace('{url}', window.location.href);
 
-        navigator.clipboard.writeText(text).then(() => {
+        SaveShare.copy(text).then((copied) => {
+            if (!copied) return;
             alert(i18n.t('message.copy_success') || 'Copied!');
             if (typeof gtag !== 'undefined') {
                 gtag('event', 'share', { method: 'copy' });
             }
-        }).catch(() => {
-            alert(i18n.t('message.copy_error') || 'Copy failed.');
         });
     }
 
@@ -1498,10 +1497,7 @@ class BrainChallengeApp {
         this.drawResultImage(canvas);
 
         // Download
-        const link = document.createElement('a');
-        link.download = 'brain-challenge-result.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        SaveShare.download(SaveShare.png(canvas), 'brain-challenge-result.png');
 
         if (typeof gtag !== 'undefined') {
             gtag('event', 'download_image', {
