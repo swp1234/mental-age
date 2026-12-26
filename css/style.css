@@ -1686,3 +1686,10 @@ select {
 /* the score must not run under the fixed theme and language buttons */
 @media (max-width: 400px) { .result-header { padding-top: 44px; } }
 [data-domain="brain"] .reaction-area { color: var(--t-ink); }
+
+/* First screen: what it is, then the button. */
+#intro-screen .intro-description { margin: 12px 0 20px; }
+#intro-screen .intro-description p { margin: 0; font-size: 16px; line-height: 1.6; }
+#intro-screen .challenge-preview { justify-content: flex-start; margin: 20px 0; }
+#intro-screen .social-proof-badge { margin: 0; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; animation: none; }
+#intro-screen .social-proof-text { font-size: 14px; font-weight: 400; }
